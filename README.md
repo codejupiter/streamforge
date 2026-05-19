@@ -31,6 +31,14 @@ node dist/cli.js format samples/iptv.m3u
 node dist/cli.js epg samples/iptv.m3u samples/guide.xml
 ```
 
+## Browser Demo
+
+```bash
+npm run demo
+```
+
+Open the local Vite URL and inspect playlists with optional XMLTV enrichment.
+
 ## Library Usage
 
 ```ts

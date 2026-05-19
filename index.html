@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>StreamForge Demo</title>
+    <script type="module" src="/demo/main.ts"></script>
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="workspace" aria-label="StreamForge playlist workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">StreamForge</p>
+            <h1>M3U / HLS Inspector</h1>
+          </div>
+          <div class="toolbar" aria-label="Actions">
+            <button id="load-samples" type="button">Load Samples</button>
+            <button id="export-playlist" type="button">Export Format</button>
+          </div>
+        </header>
+
+        <section class="input-grid" aria-label="Inputs">
+          <label class="drop-zone" for="playlist-file">
+            <span>Playlist</span>
+            <strong id="playlist-name">samples/iptv.m3u</strong>
+            <input id="playlist-file" type="file" accept=".m3u,.m3u8,audio/x-mpegurl,application/vnd.apple.mpegurl" />
+          </label>
+
+          <label class="drop-zone" for="guide-file">
+            <span>XMLTV Guide</span>
+            <strong id="guide-name">samples/guide.xml</strong>
+            <input id="guide-file" type="file" accept=".xml,text/xml,application/xml" />
+          </label>
+        </section>
+
+        <section class="summary-grid" aria-label="Summary">
+          <article>
+            <span>Entries</span>
+            <strong id="entry-count">0</strong>
+          </article>
+          <article>
+            <span>Variants</span>
+            <strong id="variant-count">0</strong>
+          </article>
+          <article>
+            <span>Guide Matches</span>
+            <strong id="match-count">0</strong>
+          </article>
+          <article>
+            <span>Issues</span>
+            <strong id="issue-count">0</strong>
+          </article>
+        </section>
+
+        <section class="content-grid">
+          <section class="panel" aria-labelledby="issues-title">
+            <div class="panel-heading">
+              <h2 id="issues-title">Validation</h2>
+              <span id="validity-badge" class="badge">Waiting</span>
+            </div>
+            <div id="issues-list" class="issue-list"></div>
+          </section>
+
+          <section class="panel" aria-labelledby="channels-title">
+            <div class="panel-heading">
+              <h2 id="channels-title">Channels</h2>
+              <span id="kind-badge" class="badge">Unknown</span>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Group</th>
+                    <th>Guide</th>
+                    <th>Next Programme</th>
+                  </tr>
+                </thead>
+                <tbody id="channel-rows"></tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+
+        <section class="panel preview-panel" aria-labelledby="preview-title">
+          <div class="panel-heading">
+            <h2 id="preview-title">Formatted Output</h2>
+            <span id="output-size" class="badge">0 bytes</span>
+          </div>
+          <pre id="output-preview"></pre>
+        </section>
+      </section>
+    </main>
+  </body>
+</html>
