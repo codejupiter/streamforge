@@ -11,6 +11,7 @@ It is designed as a clean-room project: same broad problem space as existing pla
 - Preserve unknown HLS tags instead of throwing data away.
 - Generate playlists back to text.
 - Validate duplicate URLs, missing headers, dangling tags, malformed durations, and weak URLs.
+- Parse XMLTV guides and enrich playlist channels with upcoming programmes.
 - Use as a library or CLI.
 
 ## Install
@@ -27,16 +28,18 @@ npm run build
 node dist/cli.js parse samples/master.m3u8
 node dist/cli.js validate samples/iptv.m3u
 node dist/cli.js format samples/iptv.m3u
+node dist/cli.js epg samples/iptv.m3u samples/guide.xml
 ```
 
 ## Library Usage
 
 ```ts
-import { parsePlaylist, serializePlaylist, validatePlaylist } from "streamforge";
+import { enrichPlaylistWithGuide, parsePlaylist, parseXmltv, serializePlaylist, validatePlaylist } from "streamforge";
 
 const playlist = parsePlaylist(m3uText);
 const report = validatePlaylist(playlist);
 const output = serializePlaylist(playlist);
+const enriched = enrichPlaylistWithGuide(playlist, parseXmltv(xmltvText));
 ```
 
 ## Roadmap

@@ -1,7 +1,9 @@
 import { describe, expect, it } from "vitest";
+import { enrichPlaylistWithGuide } from "./enrich.js";
 import { parsePlaylist } from "./parser.js";
 import { serializePlaylist } from "./serializer.js";
 import { validatePlaylist } from "./validator.js";
+import { parseXmltv, parseXmltvDate } from "./xmltv.js";
 
 describe("parsePlaylist", () => {
   it("parses IPTV EXTINF entries", () => {
@@ -70,5 +72,51 @@ https://example.com/live.m3u8
 `);
 
     expect(validatePlaylist(playlist).issues.some((issue) => issue.code === "DUPLICATE_URL")).toBe(true);
+  });
+});
+
+describe("parseXmltv", () => {
+  it("parses channels and programmes", () => {
+    const guide = parseXmltv(`<?xml version="1.0" encoding="UTF-8"?>
+<tv>
+  <channel id="news-one">
+    <display-name>News One</display-name>
+    <icon src="https://example.com/news.png" />
+  </channel>
+  <programme channel="news-one" start="20260519090000 +0000" stop="20260519100000 +0000">
+    <title>Morning Briefing</title>
+    <category>News</category>
+  </programme>
+</tv>`);
+
+    expect(guide.channels[0]?.id).toBe("news-one");
+    expect(guide.channels[0]?.icon).toBe("https://example.com/news.png");
+    expect(guide.programmes[0]?.title).toBe("Morning Briefing");
+  });
+
+  it("parses XMLTV dates with offsets", () => {
+    expect(parseXmltvDate("20260519090000 +0200")?.toISOString()).toBe("2026-05-19T07:00:00.000Z");
+  });
+});
+
+describe("enrichPlaylistWithGuide", () => {
+  it("matches playlist media to XMLTV channels", () => {
+    const playlist = parsePlaylist(`#EXTM3U
+#EXTINF:-1 tvg-id="news-one" tvg-name="News One",News One
+https://example.com/news.m3u8
+`);
+    const guide = parseXmltv(`<tv>
+  <channel id="news-one"><display-name>News One</display-name></channel>
+  <programme channel="news-one" start="20260519090000 +0000" stop="20260519100000 +0000"><title>Morning Briefing</title></programme>
+</tv>`);
+
+    const enriched = enrichPlaylistWithGuide(playlist, guide, {
+      now: new Date("2026-05-19T08:30:00.000Z"),
+      horizonHours: 3
+    });
+
+    expect(enriched.medias[0]?.guideChannel?.id).toBe("news-one");
+    expect(enriched.medias[0]?.programmes[0]?.title).toBe("Morning Briefing");
+    expect(enriched.unmatchedMedia).toHaveLength(0);
   });
 });

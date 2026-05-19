@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<tv>
+  <channel id="news-one">
+    <display-name>News One</display-name>
+    <icon src="https://example.com/logos/news-one.png" />
+  </channel>
+  <channel id="movie-hub">
+    <display-name>Movie Hub</display-name>
+    <icon src="https://example.com/logos/movie-hub.png" />
+  </channel>
+  <programme channel="news-one" start="20260519090000 +0000" stop="20260519100000 +0000">
+    <title>Morning Briefing</title>
+    <category>News</category>
+  </programme>
+  <programme channel="movie-hub" start="20260519100000 +0000" stop="20260519120000 +0000">
+    <title>Classic Feature</title>
+    <category>Movie</category>
+  </programme>
+</tv>

@@ -59,3 +59,36 @@ export interface ValidationReport {
   valid: boolean;
   issues: ValidationIssue[];
 }
+
+export interface XmltvGuide {
+  channels: XmltvChannel[];
+  programmes: XmltvProgramme[];
+}
+
+export interface XmltvChannel {
+  id: string;
+  displayNames: string[];
+  icon?: string;
+}
+
+export interface XmltvProgramme {
+  channel: string;
+  start: Date;
+  stop?: Date;
+  title: string;
+  subtitle?: string;
+  description?: string;
+  categories: string[];
+}
+
+export interface EnrichedMediaEntry extends MediaEntry {
+  guideChannel?: XmltvChannel;
+  programmes: XmltvProgramme[];
+}
+
+export interface EnrichedPlaylist {
+  playlist: Playlist;
+  medias: EnrichedMediaEntry[];
+  unmatchedMedia: MediaEntry[];
+  unmatchedGuideChannels: XmltvChannel[];
+}
